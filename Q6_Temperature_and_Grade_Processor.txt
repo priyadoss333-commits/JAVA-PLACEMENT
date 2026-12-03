@@ -1,4 +1,4 @@
-Q6. TEMPERATURE AND GRADE PROCESSOR
+
 
 class GradeProcessor {
     static void process(int m1, int m2, int m3,
