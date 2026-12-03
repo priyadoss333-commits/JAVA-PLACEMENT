@@ -1,4 +1,3 @@
-Q15. PARKING LOT FEE SYSTEM
 
 class Vehicle {
     String plate;
@@ -73,6 +72,6 @@ class ParkingTicket {
         System.out.println(calculateFee(vehicles[3], 180L));
         System.out.println(calculateFee(vehicles[4], 120L, "SAVE10"));
         System.out.println(calculateFee(vehicles[2], 120L,
-                VALET | COVERED | EV_CHARGING));
+                
     }
 }
