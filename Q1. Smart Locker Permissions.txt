@@ -1,4 +1,4 @@
-Q1. SMART LOCKER PERMISSIONS
+
 
 class Permissions {
     static final int ENTER = 1, LOCK = 2, GUEST = 4, FREEZE = 8;
@@ -29,7 +29,3 @@ class Permissions {
     }
 }
 
-// Output:
-// After Grant: ENTER|GUEST
-// After Toggle: ENTER|LOCK|GUEST
-// After Revoke: LOCK|GUEST
