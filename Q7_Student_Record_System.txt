@@ -1,4 +1,4 @@
-Q7. STUDENT RECORD SYSTEM
+
 
 class Student {
     int rollNo;
