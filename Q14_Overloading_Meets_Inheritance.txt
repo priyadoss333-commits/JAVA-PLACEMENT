@@ -1,6 +1,5 @@
-Q14. OVERLOADING MEETS INHERITANCE
 
-// BROKEN VERSION: overload selection depends on the declared reference type.
+
 class Shape {
 }
 
@@ -21,12 +20,12 @@ class Renderer {
         Shape s = c;
 
         System.out.println("Broken Version:");
-        r.draw(c); // draw(Circle)
-        r.draw(s); // draw(Shape), although the object is a Circle
+        r.draw(c); 
+        r.draw(s); 
     }
 }
 
-// FIXED VERSION: overriding selects the implementation at runtime.
+
 class ShapeFixed {
     void draw() { System.out.println("Drawing Shape"); }
 }
