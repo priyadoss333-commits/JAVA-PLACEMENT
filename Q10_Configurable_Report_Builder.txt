@@ -1,4 +1,4 @@
-Q10. CONFIGURABLE REPORT BUILDER
+
 
 class Report {
     String title;
@@ -7,7 +7,7 @@ class Report {
     String format;
     String colour;
 
-    // a) Telescoping constructors
+   
     Report(String title) {
         this(title, "Unknown");
     }
@@ -28,7 +28,7 @@ class Report {
         this.colour = colour;
     }
 
-    // b) Static factory methods
+    
     static Report quick(String title) {
         return new Report(title);
     }
@@ -37,7 +37,7 @@ class Report {
         return new Report(title, author, pages);
     }
 
-    // c) Nested Builder class
+
     static class Builder {
         String title;
         String author = "Unknown";
@@ -70,9 +70,6 @@ class Report {
         r2.display();
         r3.display();
 
-        /*
-         Choose Builder when there are many optional fields.
-         It is readable, flexible, and avoids many constructor combinations.
-        */
+        
     }
 }
