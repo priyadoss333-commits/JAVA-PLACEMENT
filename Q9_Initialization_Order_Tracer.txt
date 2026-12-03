@@ -1,4 +1,4 @@
-Q9. INITIALIZATION ORDER TRACER
+
 
 class Vehicle {
     static {
@@ -56,7 +56,4 @@ class Car extends Vehicle {
     }
 }
 
-// The overridden describe() runs from the Vehicle constructor before
-// Car's instance initializer runs, so wheels still has its default value 0.
-// Safer refactor: do not call overridable methods from constructors.
-// Call describe() after construction, for example: Car c = new Car(); c.describe().
+
