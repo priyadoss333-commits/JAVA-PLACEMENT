@@ -1,4 +1,4 @@
-Q11. OVERLOADED CALCULATOR
+
 
 class Calculator {
     int add(int a, int b) {
@@ -51,9 +51,6 @@ class Calculator {
         System.out.println(c.add(1, 2, 3));
         System.out.println(c.add(1, 2, 3, 4));
 
-        // add(5, 10L) is a compile-time error: no overload accepts int,long.
-        // add('a', 1) selects add(int,int), because char widens to int.
-        // add() selects the varargs overload.
         System.out.println(c.add());
 
         System.out.println(c.area(5));
