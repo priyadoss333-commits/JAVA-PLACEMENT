@@ -1,0 +1,35 @@
+Q1. SMART LOCKER PERMISSIONS
+
+class Permissions {
+    static final int ENTER = 1, LOCK = 2, GUEST = 4, FREEZE = 8;
+
+    static int grant(int current, int flag) { return current | flag; }
+    static int revoke(int current, int flag) { return current & ~flag; }
+    static boolean has(int current, int flag) { return (current & flag) != 0; }
+    static int toggle(int current, int flag) { return current ^ flag; }
+
+    static String describe(int current) {
+        String result = "";
+        if (has(current, ENTER)) result += "ENTER|";
+        if (has(current, LOCK)) result += "LOCK|";
+        if (has(current, GUEST)) result += "GUEST|";
+        if (has(current, FREEZE)) result += "FREEZE|";
+        return result.isEmpty() ? "NONE" : result.substring(0, result.length() - 1);
+    }
+
+    public static void main(String[] args) {
+        int permissions = 0;
+        permissions = grant(permissions, ENTER);
+        permissions = grant(permissions, GUEST);
+        System.out.println("After Grant: " + describe(permissions));
+        permissions = toggle(permissions, LOCK);
+        System.out.println("After Toggle: " + describe(permissions));
+        permissions = revoke(permissions, ENTER);
+        System.out.println("After Revoke: " + describe(permissions));
+    }
+}
+
+// Output:
+// After Grant: ENTER|GUEST
+// After Toggle: ENTER|LOCK|GUEST
+// After Revoke: LOCK|GUEST

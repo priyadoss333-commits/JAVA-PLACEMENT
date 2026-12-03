@@ -1,0 +1,69 @@
+Q13. BANKING TRANSACTIONS
+
+class Account {
+    String name;
+    double balance;
+
+    Account(String name, double balance) {
+        this.name = name;
+        this.balance = balance;
+    }
+
+    void transfer(double amount, Account to) {
+        transfer(amount, to, "Normal Transfer", false);
+    }
+
+    void transfer(double amount, Account to, String remark) {
+        transfer(amount, to, remark, false);
+    }
+
+    void transfer(double amount, Account to, boolean notifyBySms) {
+        transfer(amount, to, "Normal Transfer", notifyBySms);
+    }
+
+    void transfer(Account to, double amount) {
+        transfer(amount, to);
+    }
+
+    // Common implementation avoids duplicated transfer logic.
+    void transfer(double amount, Account to, String remark, boolean notifyBySms) {
+        if (amount <= 0) {
+            System.out.println("Invalid amount");
+            return;
+        }
+        if (balance < amount) {
+            System.out.println("Insufficient balance");
+            return;
+        }
+
+        balance -= amount;
+        to.balance += amount;
+
+        System.out.println("Transferred: " + amount);
+        System.out.println("From: " + name);
+        System.out.println("To: " + to.name);
+        System.out.println("Remark: " + remark);
+        System.out.println("SMS: " + notifyBySms);
+        System.out.println("----------------");
+    }
+
+    public static void main(String[] args) {
+        Account acc1 = new Account("Kishore", 10000);
+        Account acc2 = new Account("Arun", 5000);
+
+        acc1.transfer(100, acc2);
+        acc1.transfer(200, acc2, "Fees");
+        acc1.transfer(300, acc2, true);
+        acc1.transfer(acc2, 400);
+
+        System.out.println("Kishore Balance: " + acc1.balance);
+        System.out.println("Arun Balance: " + acc2.balance);
+    }
+}
+
+/*
+ transfer(100, acc2): amount is the first argument.
+ transfer(acc2, 100): account is the first argument.
+ Both signatures work, but inconsistent argument order can confuse API users.
+ A single consistent parameter order is usually a better API design.
+*/

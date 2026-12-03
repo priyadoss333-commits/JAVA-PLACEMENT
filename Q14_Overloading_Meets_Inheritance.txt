@@ -1,0 +1,53 @@
+Q14. OVERLOADING MEETS INHERITANCE
+
+// BROKEN VERSION: overload selection depends on the declared reference type.
+class Shape {
+}
+
+class Circle extends Shape {
+}
+
+class Square extends Shape {
+}
+
+class Renderer {
+    void draw(Shape s) { System.out.println("Drawing Shape"); }
+    void draw(Circle c) { System.out.println("Drawing Circle"); }
+    void draw(Square s) { System.out.println("Drawing Square"); }
+
+    public static void main(String[] args) {
+        Renderer r = new Renderer();
+        Circle c = new Circle();
+        Shape s = c;
+
+        System.out.println("Broken Version:");
+        r.draw(c); // draw(Circle)
+        r.draw(s); // draw(Shape), although the object is a Circle
+    }
+}
+
+// FIXED VERSION: overriding selects the implementation at runtime.
+class ShapeFixed {
+    void draw() { System.out.println("Drawing Shape"); }
+}
+
+class CircleFixed extends ShapeFixed {
+    @Override
+    void draw() { System.out.println("Drawing Circle"); }
+}
+
+class SquareFixed extends ShapeFixed {
+    @Override
+    void draw() { System.out.println("Drawing Square"); }
+}
+
+class RendererFixed {
+    public static void main(String[] args) {
+        ShapeFixed shape1 = new CircleFixed();
+        ShapeFixed shape2 = new SquareFixed();
+
+        System.out.println("Fixed Version:");
+        shape1.draw();
+        shape2.draw();
+    }
+}

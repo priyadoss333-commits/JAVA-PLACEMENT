@@ -1,0 +1,81 @@
+Q16. LIBRARY FINE CALCULATOR
+
+class Book {
+    int bookId;
+    String title;
+    String author;
+
+    Book(int bookId) {
+        this(bookId, "Unknown");
+    }
+
+    Book(int bookId, String title) {
+        this(bookId, title, "Unknown");
+    }
+
+    Book(int bookId, String title, String author) {
+        this.bookId = bookId;
+        this.title = title;
+        this.author = author;
+    }
+
+    void display() {
+        System.out.println(bookId + " " + title + " " + author);
+    }
+}
+
+class Member {
+    String name;
+
+    Member(String name) {
+        this.name = name;
+    }
+
+    void borrow(Book book) {
+        System.out.println(name + " borrowed " + book.title);
+    }
+
+    void borrow(Book book, int days) {
+        System.out.println(name + " borrowed " + book.title + " for " + days + " days");
+    }
+
+    void borrow(Book... books) {
+        System.out.println(name + " borrowed multiple books");
+        for (Book book : books) System.out.println(book.title);
+    }
+
+    long calculateFine(int days) {
+        return days <= 7 ? 0 : (days - 7) * 5L;
+    }
+
+    long calculateFine(long milliseconds) {
+        long days = (milliseconds + 86400000L - 1) / 86400000L;
+        return calculateFine((int) days);
+    }
+
+    long calculateFine(int days, boolean isPremiumMember) {
+        long fine = calculateFine(days);
+        return isPremiumMember ? fine / 2 : fine;
+    }
+
+    public static void main(String[] args) {
+        Book b1 = new Book(101);
+        Book b2 = new Book(102, "Java");
+        Book b3 = new Book(103, "Python", "Author A");
+
+        Member m = new Member("Kishore");
+        m.borrow(b1);
+        m.borrow(b2, 10);
+
+        // Multiple Book arguments select the varargs overload.
+        m.borrow(b1, b2, b3);
+
+        // int argument selects calculateFine(int).
+        System.out.println("Fine: Rs. " + m.calculateFine(10));
+
+        // long argument selects calculateFine(long) by exact match.
+        System.out.println("Fine: Rs. " + m.calculateFine(864000000L));
+
+        System.out.println("Premium Fine: Rs. " + m.calculateFine(10, true));
+    }
+}

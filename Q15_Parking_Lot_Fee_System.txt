@@ -1,0 +1,78 @@
+Q15. PARKING LOT FEE SYSTEM
+
+class Vehicle {
+    String plate;
+    String type;
+    String ownerName;
+
+    Vehicle(String plate) {
+        this(plate, "Car");
+    }
+
+    Vehicle(String plate, String type) {
+        this(plate, type, "Unknown");
+    }
+
+    Vehicle(String plate, String type, String ownerName) {
+        this.plate = plate;
+        this.type = type;
+        this.ownerName = ownerName;
+    }
+
+    Vehicle(Vehicle v) {
+        this(v.plate, v.type, v.ownerName);
+    }
+}
+
+class ParkingTicket {
+    static final int VALET = 1;
+    static final int COVERED = 2;
+    static final int EV_CHARGING = 4;
+
+    static long calculateFee(Vehicle v, int hours) {
+        return calculateFee(v, (long) hours * 60, 0);
+    }
+
+    static long calculateFee(Vehicle v, long minutes) {
+        return calculateFee(v, minutes, 0);
+    }
+
+    static long calculateFee(Vehicle v, long entry, long exit) {
+        return calculateFee(v, exit - entry, 0);
+    }
+
+    static long calculateFee(Vehicle v, long minutes, int extras) {
+        long rate = v.type.equals("Bike") ? 100 :
+                    v.type.equals("Car") ? 200 : 300;
+        long hours = (minutes + 59) / 60;
+        long fee = hours * rate;
+
+        fee += (extras & VALET) != 0 ? 100 : 0;
+        fee += (extras & COVERED) != 0 ? 50 : 0;
+        fee += (extras & EV_CHARGING) != 0 ? 150 : 0;
+        return fee;
+    }
+
+    static long calculateFee(Vehicle v, long minutes, String discountCode) {
+        long fee = calculateFee(v, minutes);
+        return discountCode.equals("SAVE10") ? (fee * 90 + 50) / 100 : fee;
+    }
+
+    public static void main(String[] args) {
+        Vehicle[] vehicles = {
+            new Vehicle("TN01A1234"),
+            new Vehicle("TN02B2345", "Bike"),
+            new Vehicle("TN03C3456", "Car", "Kishore"),
+            new Vehicle("TN04D4567", "Truck"),
+            new Vehicle("TN05E5678", "Car")
+        };
+
+        System.out.println(calculateFee(vehicles[0], 2));
+        System.out.println(calculateFee(vehicles[1], 90L));
+        System.out.println(calculateFee(vehicles[2], 100L, 250L));
+        System.out.println(calculateFee(vehicles[3], 180L));
+        System.out.println(calculateFee(vehicles[4], 120L, "SAVE10"));
+        System.out.println(calculateFee(vehicles[2], 120L,
+                VALET | COVERED | EV_CHARGING));
+    }
+}
