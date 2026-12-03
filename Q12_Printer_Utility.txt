@@ -1,4 +1,4 @@
-Q12. PRINTER UTILITY
+
 
 class Printer {
     void print(int value) { System.out.println("int: " + value); }
@@ -21,7 +21,7 @@ class Printer {
         byte b = 20;
         float f = 30.5f;
 
-        // short and byte widen to int; float widens to double.
+     
         p.print(s);
         p.print(b);
         p.print(f);
@@ -29,18 +29,17 @@ class Printer {
         Integer number = 100;
         Character character = 'A';
 
-        // Reference widening to Object is preferred over unboxing here.
+       
         p.print(number);
         p.print(character);
 
-        // Explicit cast selects String; null is otherwise ambiguous
-        // between unrelated reference overloads such as String and int[].
+       
         p.print((String) null);
 
-        // Two arguments select String varargs.
+       
         p.print("a", "b");
 
-        // A String[] can be passed directly to the String varargs method.
+     
         p.print(new String[]{"a", "b"});
 
         p.print(100);
