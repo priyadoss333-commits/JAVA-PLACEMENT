@@ -1,4 +1,4 @@
-Q4. NUMBER SWAP AND BIT TRICKS
+
 
 class BitTricks {
     static boolean isPowerOfTwo(int n) {
