@@ -1,4 +1,4 @@
-Q2. SAFE MONEY CALCULATOR
+
 
 class Billing {
     static long toPaise(String rupees) {
@@ -36,8 +36,3 @@ class Billing {
     }
 }
 
-// Output:
-// 0.1 + 0.2 = Rs. 0.30
-// Original Amount: Rs. 600.00
-// After 12% Discount: Rs. 528.00
-// After 18% GST: Rs. 623.04
