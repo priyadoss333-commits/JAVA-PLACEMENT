@@ -1,4 +1,4 @@
-Q13. BANKING TRANSACTIONS
+
 
 class Account {
     String name;
@@ -25,7 +25,7 @@ class Account {
         transfer(amount, to);
     }
 
-    // Common implementation avoids duplicated transfer logic.
+    
     void transfer(double amount, Account to, String remark, boolean notifyBySms) {
         if (amount <= 0) {
             System.out.println("Invalid amount");
@@ -61,9 +61,4 @@ class Account {
     }
 }
 
-/*
- transfer(100, acc2): amount is the first argument.
- transfer(acc2, 100): account is the first argument.
- Both signatures work, but inconsistent argument order can confuse API users.
- A single consistent parameter order is usually a better API design.
-*/
+
