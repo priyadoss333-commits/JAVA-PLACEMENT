@@ -1,4 +1,4 @@
-Q3. OVERFLOW DETECTOR
+
 
 class SafeMath {
     static long add(int a, int b) {
@@ -28,7 +28,3 @@ class SafeMath {
     }
 }
 
-// Output:
-// Addition: 2147483648
-// Multiplication: 10000000000
-// Byte overflow: 200
