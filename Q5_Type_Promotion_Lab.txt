@@ -1,4 +1,4 @@
-Q5. TYPE PROMOTION LAB
+
 
 class TypePromotion {
     static void showType(int value) { System.out.println("Type: int"); }
